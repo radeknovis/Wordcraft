@@ -55,7 +55,7 @@ actor MLXLocalRuntime {
                 from: downloader,
                 using: #huggingFaceTokenizerLoader(),
                 configuration: configuration,
-                progressHandler: { progress in progressHandler?(progress) }
+                progress: .download { progress in progressHandler?(progress) }
             )
             try Task.checkCancellation()
             preparedModelSelection = selection
@@ -82,19 +82,13 @@ actor MLXLocalRuntime {
 
         var output = ""
         generationLoop: for await generation in stream {
-            switch generation {
-            case .chunk(let text):
-                output += text
-                // Stop once enough words are complete; breaking ends the stream and cancels generation.
-                if let last = output.unicodeScalars.last,
-                   SuggestionRequest.candidateSeparators.contains(last),
-                   request.parseCandidates(output).count >= request.maxSuggestions {
-                    break generationLoop
-                }
-            case .toolCall:
-                continue
-            case .info:
-                continue
+            guard case .chunk(let text) = generation else { continue }
+            output += text
+            // Stop once enough words are complete; breaking ends the stream and cancels generation.
+            if let last = output.unicodeScalars.last,
+               SuggestionRequest.candidateSeparators.contains(last),
+               request.parseCandidates(output).count >= request.maxSuggestions {
+                break generationLoop
             }
         }
 
