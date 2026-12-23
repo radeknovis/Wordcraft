@@ -1,6 +1,13 @@
 import Foundation
 #if canImport(FoundationModels)
 import FoundationModels
+
+@available(iOS 26.0, *)
+@Generable
+private struct NextWords {
+    @Guide(description: "Likely next words", .count(3))
+    var words: [String]
+}
 #endif
 
 actor LocalLLMSuggestionEngine: SuggestionEngine {
@@ -41,15 +48,25 @@ actor LocalLLMSuggestionEngine: SuggestionEngine {
                 nextFoundationSession = nextSession
                 loadTime = start.duration(to: .now).milliseconds
                 #if compiler(>=6.4)
-                let options = GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 24)
+                let options = GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 40)
                 #else
-                let options = GenerationOptions(sampling: .greedy, maximumResponseTokens: 24)
+                let options = GenerationOptions(sampling: .greedy, maximumResponseTokens: 40)
                 #endif
-                if let response = try? await session.respond(to: request.prompt, options: options) {
-                    candidates = request.parseCandidates(response.content)
+                // Guided generation keeps the reply to a list of three words.
+                if let response = try? await session.respond(to: request.prompt, generating: NextWords.self, options: options) {
+                    candidates = request.parseCandidates(response.content.words.joined(separator: ","))
                 }
             }
             #endif
+        #if canImport(llama)
+        case .gemma:
+            let ready = await GemmaPredictor.shared.prepareIfNeeded()
+            loadTime = start.duration(to: .now).milliseconds
+            try Task.checkCancellation()
+            if ready {
+                candidates = await GemmaPredictor.shared.nextWords(after: request.context, count: request.maxSuggestions)
+            }
+        #endif
         #if WORDCRAFT_MLX
         case .mlx:
             let ready = await mlxRuntime.prepareIfNeeded(allowDownload: false)

@@ -15,6 +15,7 @@
 		31B82EFDFC199E384E077243 /* KeyboardKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA74E8435DAFFFF3AD514F04 /* KeyboardKey.swift */; };
 		33211D16F5873892BCB33EEE /* SuggestionMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36E2A828E7B9CF2FE1A3AE /* SuggestionMetrics.swift */; };
 		34DDAC1EE9407A66287B4130 /* SuggestionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = E773C10246BEB92799777143 /* SuggestionResult.swift */; };
+		35FDDF0CD4E0867746A8575E /* GemmaPredictor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D365DEB418C824CDF7CEEF /* GemmaPredictor.swift */; };
 		3690CA4ED467101543C1A678 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD6EAA908CD810768B14616E /* ContentView.swift */; };
 		3CF9F5825BB88F239D091EA6 /* KeyboardSetupInstructionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8068B1ACCF7A9850A8FBB67 /* KeyboardSetupInstructionsView.swift */; };
 		4E814B9C552B255C3C5E3A32 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9BCD5B8241B372BFC2870E /* KeyboardView.swift */; };
@@ -41,6 +42,7 @@
 		D21D6383BCE8235AB5018A19 /* WordcraftKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C4E8A8FDA61A3D559201E360 /* WordcraftKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D997D3D0B8C56797EC16DCC3 /* HuggingFace in Frameworks */ = {isa = PBXBuildFile; productRef = C743B27BFD1D0722B116E3E8 /* HuggingFace */; };
 		D9CB9A078B3525353605DDF2 /* KeyboardState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8187FD2C0D5A232CEB09156 /* KeyboardState.swift */; };
+		F667691F0C9F96E8647FBA81 /* GemmaPredictor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D365DEB418C824CDF7CEEF /* GemmaPredictor.swift */; };
 		F8997EB494EDFA5EF9D4A8C3 /* SuggestionBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FBA4D4DD4B3C92DFBEC41B /* SuggestionBarView.swift */; };
 		FCCDAF32946780953AF04E4C /* Tokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = F974F07F619EF4E55708B2E2 /* Tokenizers */; };
 /* End PBXBuildFile section */
@@ -83,6 +85,7 @@
 		2E7299229C71C9E65F08BCAC /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		3DD7C8E509BF68042F1C1C09 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4FE71E8F05BC9134F3EF4DDC /* WordcraftUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WordcraftUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		56D365DEB418C824CDF7CEEF /* GemmaPredictor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaPredictor.swift; sourceTree = "<group>"; };
 		570E4AD423E25EA18DB720A0 /* LocalLLMSuggestionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalLLMSuggestionEngine.swift; sourceTree = "<group>"; };
 		5A84F3AFC830CB061A02A330 /* DemoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTests.swift; sourceTree = "<group>"; };
 		5D731F100E8CE539A9373544 /* KeyboardController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardController.swift; sourceTree = "<group>"; };
@@ -143,6 +146,7 @@
 		5AA2ACE96714C555F9ED1938 /* WordcraftShared */ = {
 			isa = PBXGroup;
 			children = (
+				56D365DEB418C824CDF7CEEF /* GemmaPredictor.swift */,
 				570E4AD423E25EA18DB720A0 /* LocalLLMSuggestionEngine.swift */,
 				0326BD65A213CB90A57F2ECA /* MLXLocalRuntime.swift */,
 				9D6AA6F9DE6F1811C0E2092C /* SuggestionEngine.swift */,
@@ -248,6 +252,7 @@
 				E00D0F98DB7B15451CD8C631 /* Resources */,
 				819691387C9369FCE4CCCE27 /* Frameworks */,
 				3BBDCE0BF3E155C81308B189 /* Embed Foundation Extensions */,
+				492DBA8D5BF45EB5E398F793 /* Embed llama.framework */,
 			);
 			buildRules = (
 			);
@@ -272,6 +277,7 @@
 			buildPhases = (
 				ABE2312E0DA3EB8E6E3A031E /* Sources */,
 				BB98911F9991CA88028893CE /* Frameworks */,
+				A34D8BEE557064CF8A0EBA81 /* Copy Gemma model */,
 			);
 			buildRules = (
 			);
@@ -340,6 +346,47 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		492DBA8D5BF45EB5E398F793 /* Embed llama.framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed llama.framework";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nframework=\"$SRCROOT/Vendor/llama.framework\"\n[ \"$PLATFORM_NAME\" = iphoneos ] && [ -d \"$framework\" ] || exit 0\ndestination=\"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH\"\nmkdir -p \"$destination\"\nrsync -a --delete --exclude Headers --exclude Modules \"$framework\" \"$destination/\"\nif [ -n \"$EXPANDED_CODE_SIGN_IDENTITY\" ]; then\n  codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" \"$destination/llama.framework\"\nfi\n";
+		};
+		A34D8BEE557064CF8A0EBA81 /* Copy Gemma model */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Gemma model";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nmodel=\"$SRCROOT/Vendor/gemma-3-270m.gguf\"\n[ \"$PLATFORM_NAME\" = iphoneos ] && [ -f \"$model\" ] || exit 0\nrsync -a \"$model\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		6A1B2B6083D4B4B4171F84DA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -347,6 +394,7 @@
 			files = (
 				3690CA4ED467101543C1A678 /* ContentView.swift in Sources */,
 				119ABD748CE172FA7D829B00 /* DemoView.swift in Sources */,
+				F667691F0C9F96E8647FBA81 /* GemmaPredictor.swift in Sources */,
 				3CF9F5825BB88F239D091EA6 /* KeyboardSetupInstructionsView.swift in Sources */,
 				CC80B071F7E7829FB99C12B8 /* LocalLLMSuggestionEngine.swift in Sources */,
 				9D5E4332C3660146D5AFB98E /* MLXLocalRuntime.swift in Sources */,
@@ -362,6 +410,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				35FDDF0CD4E0867746A8575E /* GemmaPredictor.swift in Sources */,
 				73B6DDC59D4B6EDC5A648CFE /* KeyboardController.swift in Sources */,
 				31B82EFDFC199E384E077243 /* KeyboardKey.swift in Sources */,
 				CA6C365BBAF8002DE16EEC47 /* KeyboardLayout.swift in Sources */,
@@ -548,6 +597,10 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(SRCROOT)/Vendor",
+				);
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -607,6 +660,10 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(SRCROOT)/Vendor",
+				);
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -681,8 +738,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ml-explore/mlx-swift-lm.git";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.31.3;
+				kind = upToNextMinorVersion;
+				minimumVersion = 3.33.0;
 			};
 		};
 		4BEF5B33713EE8AC077B87B5 /* XCRemoteSwiftPackageReference "swift-huggingface" */ = {
@@ -690,7 +747,7 @@
 			repositoryURL = "https://github.com/huggingface/swift-huggingface.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.9.0;
+				minimumVersion = 1.0.2;
 			};
 		};
 		9681533A0F27F2EB59ED0137 /* XCRemoteSwiftPackageReference "swift-transformers" */ = {
@@ -698,7 +755,7 @@
 			repositoryURL = "https://github.com/huggingface/swift-transformers.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.3.0;
+				minimumVersion = 1.4.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

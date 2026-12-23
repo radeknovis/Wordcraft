@@ -6,7 +6,7 @@ struct DemoView: View {
         WordcraftModelPreferences.selectedBackendKey,
         store: UserDefaults(suiteName: WordcraftModelPreferences.appGroupIdentifier)
     )
-    private var selectedBackendRawValue = LocalModelBackend.sample.rawValue
+    private var selectedBackendRawValue = WordcraftModelPreferences.defaultBackend.rawValue
     #if WORDCRAFT_MLX
     @AppStorage(
         WordcraftModelPreferences.mlxRepositoryKey,
@@ -143,13 +143,16 @@ struct DemoView: View {
     }
 
     private var selectedBackend: LocalModelBackend {
-        LocalModelBackend(rawValue: selectedBackendRawValue) ?? .sample
+        LocalModelBackend(rawValue: selectedBackendRawValue) ?? WordcraftModelPreferences.defaultBackend
     }
 
     private var backendDescription: String {
         switch selectedBackend {
         case .sample: return "Try “i ” for three repeatable next words."
         case .foundationModels: return "Uses Apple Intelligence when available. Each result shows its source."
+        #if canImport(llama)
+        case .gemma: return "Runs on the CPU inside the app and the keyboard. The model is part of the build."
+        #endif
         #if WORDCRAFT_MLX
         case .mlx: return "Prepare the model on a physical device before generating suggestions."
         #endif

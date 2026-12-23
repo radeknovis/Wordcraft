@@ -31,8 +31,10 @@
 		E310F20265A65795BEB70391 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0A374D17B90C9A6BC7408A /* KeyboardViewController.swift */; };
 		E5BDEB9AAEC968D05F8F0E21 /* SuggestionMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013017E06BBB2F7336B83BDB /* SuggestionMetrics.swift */; };
 		EFCEB95F7EDD1F50705D3F22 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 45DA43146A7E3F6A29D68A03 /* LaunchScreen.storyboard */; };
+		F0B2BD5CEEFD84C613F7A971 /* GemmaPredictor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B21457FC48000989D64486 /* GemmaPredictor.swift */; };
 		F0D2A3ECEB4AFDCC74F4E63C /* SuggestionRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC4D245F36DF2E85B4B7383 /* SuggestionRequest.swift */; };
 		FADE8880AE554BBF57F9F1B8 /* KeyboardKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EE93A59FA6247EE6A3C4D28 /* KeyboardKey.swift */; };
+		FCC9AC6190A2CBE1FF634849 /* GemmaPredictor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B21457FC48000989D64486 /* GemmaPredictor.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -84,6 +86,7 @@
 		81529DCCC40D3B9FAFCEC387 /* DemoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTests.swift; sourceTree = "<group>"; };
 		969DD917337E8CDAA6EECEDD /* LocalLLMSuggestionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalLLMSuggestionEngine.swift; sourceTree = "<group>"; };
 		9D9C698A20809AFDAB8FCD53 /* DemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoView.swift; sourceTree = "<group>"; };
+		A4B21457FC48000989D64486 /* GemmaPredictor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaPredictor.swift; sourceTree = "<group>"; };
 		AB8B8865EF9F71934BE2875D /* MLXLocalRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLXLocalRuntime.swift; sourceTree = "<group>"; };
 		AC6D5A82B4BC28D4C583BA19 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BE1C814113121941CA5D68C3 /* KeyboardState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardState.swift; sourceTree = "<group>"; };
@@ -106,6 +109,7 @@
 		6E2B2B10C5A2EEAC1C766D71 /* WordcraftShared */ = {
 			isa = PBXGroup;
 			children = (
+				A4B21457FC48000989D64486 /* GemmaPredictor.swift */,
 				969DD917337E8CDAA6EECEDD /* LocalLLMSuggestionEngine.swift */,
 				AB8B8865EF9F71934BE2875D /* MLXLocalRuntime.swift */,
 				BFD3817DF383C6801906F22E /* SuggestionEngine.swift */,
@@ -190,6 +194,7 @@
 			buildConfigurationList = B4A83EF96573D5990306CD1C /* Build configuration list for PBXNativeTarget "WordcraftKeyboard" */;
 			buildPhases = (
 				23870859F98D28F21F12EF47 /* Sources */,
+				CBA7EFCE1BA34CC02B202907 /* Copy Gemma model */,
 			);
 			buildRules = (
 			);
@@ -209,6 +214,7 @@
 				4003A066BA515589C27F470C /* Sources */,
 				D1C5B6F49495DC68640F79D2 /* Resources */,
 				8C3D1A9CE4267009D649E420 /* Embed Foundation Extensions */,
+				08E8A51DCEE4067BC2487F08 /* Embed llama.framework */,
 			);
 			buildRules = (
 			);
@@ -286,11 +292,53 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		08E8A51DCEE4067BC2487F08 /* Embed llama.framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed llama.framework";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nframework=\"$SRCROOT/Vendor/llama.framework\"\n[ \"$PLATFORM_NAME\" = iphoneos ] && [ -d \"$framework\" ] || exit 0\ndestination=\"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH\"\nmkdir -p \"$destination\"\nrsync -a --delete --exclude Headers --exclude Modules \"$framework\" \"$destination/\"\nif [ -n \"$EXPANDED_CODE_SIGN_IDENTITY\" ]; then\n  codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" \"$destination/llama.framework\"\nfi\n";
+		};
+		CBA7EFCE1BA34CC02B202907 /* Copy Gemma model */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Gemma model";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nmodel=\"$SRCROOT/Vendor/gemma-3-270m.gguf\"\n[ \"$PLATFORM_NAME\" = iphoneos ] && [ -f \"$model\" ] || exit 0\nrsync -a \"$model\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		23870859F98D28F21F12EF47 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F0B2BD5CEEFD84C613F7A971 /* GemmaPredictor.swift in Sources */,
 				CCFEF967C54F03D56D58D8FB /* KeyboardController.swift in Sources */,
 				FADE8880AE554BBF57F9F1B8 /* KeyboardKey.swift in Sources */,
 				885D1B15198214E44C56650B /* KeyboardLayout.swift in Sources */,
@@ -313,6 +361,7 @@
 			files = (
 				D1281E0D604C571974AF6AAB /* ContentView.swift in Sources */,
 				5C9B444218B2CFF2D96BB59D /* DemoView.swift in Sources */,
+				FCC9AC6190A2CBE1FF634849 /* GemmaPredictor.swift in Sources */,
 				8DF882233865CE4BCCFA7C8A /* KeyboardSetupInstructionsView.swift in Sources */,
 				62A22D3D808DEC2FAC6CE5D6 /* LocalLLMSuggestionEngine.swift in Sources */,
 				0E2A9AB52CC3354BA3F5B968 /* MLXLocalRuntime.swift in Sources */,
@@ -422,6 +471,10 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(SRCROOT)/Vendor",
+				);
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -505,6 +558,10 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(SRCROOT)/Vendor",
+				);
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;

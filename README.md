@@ -12,6 +12,18 @@ Wordcraft is a small iOS keyboard that suggests the next word after a space or p
 
 The host demo works before you enable the keyboard. For model-generated words, select **Apple Foundation Models** and generate again. This requires an iOS 26 or newer SDK and an available Apple Intelligence model at runtime. When a model is unavailable or yields no usable words, the result reads **Source: Built-in fallback**.
 
+## Add Gemma 3 270M
+
+Gemma 3 270M is small enough to run inside the keyboard. On an iPhone 16 Pro, a suggestion takes about 50 ms. The model and the llama.cpp framework that runs it are separate downloads, about 375 MB in total:
+
+```sh
+./scripts/fetch-gemma.sh
+```
+
+If you have built the project before, choose **Product → Clean Build Folder** once. Then build the **Wordcraft** scheme for a physical device. The build adds the model to the app, which grows by about 290 MB, and **Gemma 3 270M** becomes the default backend. Simulator builds leave it out, because the published framework has no simulator version. Loading needs about 40 MB of memory. If less than 60 MB is available, the keyboard uses built-in suggestions.
+
+Gemma is provided under and subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms). Read them before you distribute a build that contains the model.
+
 ## Try the keyboard
 
 1. In Settings, open **General → Keyboard → Keyboards → Add New Keyboard**, then choose **Wordcraft** under **Third-Party Keyboards**.
@@ -28,7 +40,7 @@ Set the project-level **WORDCRAFT_BUNDLE_ID** build setting to an identifier you
 
 Open `WordcraftMLX.xcodeproj` to build the same app with the pinned MLX and Hugging Face packages. Use the **Wordcraft** scheme, Xcode with the Metal Toolchain installed, and a physical device with sufficient memory. Allow Xcode to resolve the packages and review its prompt to enable the `MLXHuggingFaceMacros` package macro.
 
-In **Demo**, choose **MLX** and tap **Download / Load Model**. Empty fields select `mlx-community/gemma-4-e2b-it-4bit`. You can also enter a compatible repository ID or a local folder readable by the app. The host downloads model files into the shared App Group. The keyboard uses local files only. A custom folder must also be readable by the extension to work there. Keyboard extensions have a smaller memory budget than the host, and iOS may terminate the extension during model loading. Start with the built-in demo for a live presentation.
+In **Demo**, choose **MLX** and tap **Download / Load Model**. Empty fields select `mlx-community/gemma-4-e2b-it-4bit`. You can also enter a compatible repository ID or a local folder readable by the app. The host downloads model files into the shared App Group. The default model needs about 2.8 GB of memory, and a keyboard extension gets far less (about 186 MB on an iPhone 16 Pro), so use it in the host app only. For a model in the keyboard, use [Gemma 3 270M](#add-gemma-3-270m).
 
 Model weights are distributed separately by their publishers. Consult the model card before downloading or redistributing weights. [Default Gemma model card](https://huggingface.co/mlx-community/gemma-4-e2b-it-4bit)
 
@@ -52,4 +64,4 @@ xcodegen generate --spec project-mlx.yml
 
 ## License
 
-Wordcraft’s code is available under the [MIT License](LICENSE). Third-party packages and separately downloaded models retain their own licenses.
+Wordcraft’s code is available under the [MIT License](LICENSE). Third-party packages, llama.cpp, and separately downloaded models retain their own licenses.

@@ -4,13 +4,13 @@ name: WordcraftMLX
 packages:
   mlx-swift-lm:
     url: https://github.com/ml-explore/mlx-swift-lm.git
-    from: 3.31.3
+    minorVersion: 3.33.0
   swift-huggingface:
     url: https://github.com/huggingface/swift-huggingface.git
-    from: 0.9.0
+    from: 1.0.2
   swift-transformers:
     url: https://github.com/huggingface/swift-transformers.git
-    from: 1.3.0
+    from: 1.4.0
 targetTemplates:
   MLX:
     settings:
